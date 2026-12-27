@@ -1,0 +1,14 @@
+{
+  "name": "top-team",
+  "description": "The top-team skill for Claude Code",
+  "owner": {
+    "name": "top-team contributors"
+  },
+  "plugins": [
+    {
+      "name": "top-team",
+      "source": "./",
+      "description": "A full team of experts for any project, from first questions to a checked result."
+    }
+  ]
+}

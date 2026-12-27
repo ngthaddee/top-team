@@ -1,0 +1,7 @@
+{
+  "name": "top-team",
+  "version": "0.1.0",
+  "description": "A full team of experts for any project: heads, researchers, executors, independent analyzers, enemies and fixers, looping until no confirmed flaw is open. It can follow a way of thinking taken from your videos, links or words.",
+  "license": "MIT",
+  "keywords": ["agents", "team", "orchestration", "red-team", "quality", "project"]
+}
