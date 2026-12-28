@@ -119,7 +119,9 @@ Every claim has a source or is marked as a guess, including the numbers inside a
 
 Then you write `team/plan.md`. Each task has an owner, the files it may change, what it needs first, and the checks it must pass. No two running tasks own the same file. Put the bar in the charter, with the two to four checks that make the way of thinking visible if there is one. Every check must be something a stranger could test: "a new player clears level 1 in under two minutes without reading any text", not "good onboarding". Agents cannot time a human or feel boredom, so give each check of that kind a form they can test (number of steps, what the first screen shows) and leave the human part to the user as a test to do by hand. Show the user the bar in a short message, since they have seen only its first lines, and go on unless it changes the goal, the size or the cost.
 
-**Prepare the means of testing before the making starts.** Analyzers and enemies must use the result for real, so make sure that agents can: a browser tool, a preview, a script that plays, reads or measures it. If it is missing, have it made first, in `team/tools/`, and name it in every brief. Installing something needs the user's yes, so look first at what is already there.
+**When several makers build parts that must fit together,** write down first how the parts meet (names, formats, sizes, who calls whom), in a file they all use, and have the smallest complete piece working from start to end before anyone fills in the rest. Parts that were each "finished" alone are where the largest repairs come from.
+
+**Prepare the means of testing before the making starts.** Analyzers and enemies must use the result for real, so make sure that agents can: a browser tool, a preview, a script that plays, reads or measures it. If it is missing, have it made first, in `team/tools/`, and name it in every brief. Keep it up to date when the result changes: a test user who does not know a new feature reports failures that are its own. Installing something needs the user's yes, so look first at what is already there.
 
 ### Executors
 
@@ -145,7 +147,8 @@ Prefer the repair that removes or simplifies something. One that adds a new beha
 
 ### Keeping the team running
 
-- **An agent is cut off:** resume the same one if you can, or start it again from its brief. Count nothing as examined until its report is in.
+- **An agent is cut off** (a usage limit, an error): look at what it left half done and test it, then resume the same agent if you can, or start it again from its brief. Save the work before every long stretch. Count nothing as examined until its report is in.
+- **The user's allowance is tight:** run the judges on a cheaper model. If the user has a local or free model, give it small closed pieces that a test can check, and keep a record of what was used. Nothing private goes to an outside service without their yes.
 - **Several agents test on one computer:** run at most two or three heavy tests at a time, or they slow each other down and report slowness that is not a flaw.
 - **Leftovers:** each agent closes the programs it started and keeps its throwaway files in `team/tmp/`. Never close a program the team did not start; mention it to the user.
 
@@ -163,12 +166,14 @@ python <skill>/scripts/flaws.py check F-01 --by analyzer-2 --result pass --note 
 python <skill>/scripts/flaws.py gate
 ```
 
+Before round 1, use the whole result yourself once, from start to end, as its user would. What you find there costs you minutes, and it would cost every judge the same time again.
+
 Each round goes like this:
 
-1. **Examine.** An analyzer and an enemy, both new to the work and never the same agent, examine it at the same time. In round 1 they go through everything. From round 2 on, the analyzer checks every repair (`check`), what is around it, and one complete normal use from start to end, while the enemy attacks what the fixes changed and what depends on it. Attacking the whole work afresh every time would turn up ever smaller things and never end. A flaw they meet elsewhere still counts. Record each finished examination with `looked`, saying what it covered.
+1. **Examine.** Judges examine a fixed copy that nobody changes until their reports are in. An analyzer and an enemy, both new to the work and never the same agent, examine it at the same time. In round 1 they go through everything. From round 2 on, the analyzer checks every repair (`check`), what is around it, and one complete normal use from start to end, while the enemy attacks what the fixes changed and what depends on it. Attacking the whole work afresh every time would turn up ever smaller things and never end. A flaw they meet elsewhere still counts. Record each finished examination with `looked`, saying what it covered.
 2. **Confirm.** Reproduce each reported blocker and major yourself before you `add` it. For the others, exact steps and proof in the report are enough; write in the evidence which of the two it was. Merge duplicates and leave out what cannot be reproduced, with a line in the log. If a repair caused the flaw, say so with `--caused-by`. Reviewers asked for flaws will always find something, and chasing invented ones makes the work worse. To correct the ledger later, use `drop` or `severity` with a reason; the gate shows both.
 3. **Gate.** Run `gate`. If it says CLEAN, deliver.
-4. **Fix.** Otherwise fixers repair what is open. Mark each repair `fixed`, start the next `round`, and go back to 1. After round 3, ask the user before repairing anything more, unless they said "until clean".
+4. **Fix.** Otherwise fixers repair what is open. The steps that showed the flaw must fail on the old version and pass on the new one: a test that never failed proves nothing. Read each repair against the whole bar, not only against its own flaw, since it can break another check or a promise made to the user elsewhere. Mark each repair `fixed`, start the next `round`, and go back to 1. After round 3, ask the user before repairing anything more, unless they said "until clean".
 
 **Severity.** Blocker: it does not work, or it harms someone. Major: it fails a check in the bar, or it stops people from reaching the goal although no check mentions it (then add the check). A failed check marked "way of thinking" is only minor, unless the user called it essential. Minor: a real flaw that people would notice in normal use. Polish: a matter of taste, a small refinement, or something nobody would notice without measuring it. Harm, wrong facts and legal problems are never polish. Polish never blocks the gate; fix it when it is cheap and list the rest.
 
