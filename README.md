@@ -43,7 +43,7 @@ One is included: **small team, big studio**, for big-studio quality with no budg
 **Claude Code**, as a plugin:
 
 ```
-/plugin marketplace add YOUR-USERNAME/top-team
+/plugin marketplace add ngthaddee/top-team
 /plugin install top-team@top-team
 ```
 
